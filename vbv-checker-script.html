@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VBV / Non-VBV Checker Script — Front Door.exe Shop</title>
+  <style>
+    :root{
+      --primary-color:#007bff;
+      --secondary-color:#f8f9fa;
+      --text-color:#222;
+      --bg-color:#fff;
+      --border:#e6e6e6;
+    }
+    *{box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;margin:0;background:var(--secondary-color);color:var(--text-color);line-height:1.6}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .navbar{background:var(--bg-color);border-bottom:1px solid var(--border);padding:1rem 0;box-shadow:0 2px 4px rgba(0,0,0,0.05)}
+    .navbar .container{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .nav-brand{font-size:1.4rem;font-weight:700;color:var(--primary-color);text-decoration:none}
+    nav a{margin-left:1.5rem;color:var(--text-color);text-decoration:none;font-weight:500}
+    nav a:hover{color:var(--primary-color)}
+    .product-page{display:grid;grid-template-columns:1fr;gap:40px;background:var(--bg-color);padding:20px;border-radius:8px;margin:20px auto;box-shadow:0 4px 12px rgba(0,0,0,0.05);max-width:95%}
+    @media(min-width:768px){.product-page{grid-template-columns:1fr 1fr;padding:40px;margin-top:40px;max-width:1100px}}
+    .product-image img{width:100%;height:auto;border-radius:8px;border:1px solid var(--border)}
+    .back-link{display:inline-block;margin-bottom:1rem;color:var(--primary-color);text-decoration:none;font-size:0.9rem}
+    .product-details h1{font-size:2.2rem;margin:0 0 1rem}
+    .product-description{font-size:1.05rem;margin-bottom:1.2rem}
+    .price{font-size:2.2rem;font-weight:700;color:#28a745}
+    .price-cycle{font-size:1rem;color:#6c757d;margin-left:8px}
+    .buy-button{display:inline-block;width:100%;padding:14px;background:var(--primary-color);color:#fff;border:none;border-radius:6px;font-size:1.05rem;font-weight:700;text-align:center;cursor:pointer;text-decoration:none}
+    .buy-button:hover{background:#0056b3}
+    .terms{margin-top:1.8rem;font-size:0.92rem;color:#6c757d}
+    .terms h3{color:var(--text-color);font-size:1.05rem;border-bottom:1px solid var(--border);padding-bottom:6px}
+    .feature-grid{display:grid;grid-template-columns:1fr;gap:20px}
+    @media(min-width:600px){.feature-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}}
+    .feature-item{background:var(--bg-color);padding:24px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.05);text-align:left}
+    .feature-item h3{margin-top:0;color:var(--primary-color)}
+    .validator{margin-top:18px;background:#f7f9fc;padding:14px;border-radius:8px;border:1px solid var(--border)}
+    .validator label{display:block;font-weight:600;margin-bottom:6px}
+    .validator input[type="text"]{width:100%;padding:10px;border-radius:6px;border:1px solid var(--border);box-sizing:border-box}
+    .validator button{margin-top:10px;padding:10px 12px;border-radius:6px;border:none;background:var(--primary-color);color:#fff;font-weight:600;cursor:pointer}
+    .result{margin-top:10px;font-weight:700}
+    .contact-card{max-width:800px;margin:0 auto;background:var(--bg-color);padding:20px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.03);text-align:center}
+    .contact-links a{display:inline-block;margin:8px 10px;color:var(--primary-color);text-decoration:none;font-weight:600}
+    .footer{text-align:center;padding:2rem 0;margin-top:20px;background:var(--bg-color);border-top:1px solid var(--border);color:#6c757d;font-size:0.9rem}
+    .notice{background:#fff3cd;border:1px solid #ffeeba;padding:12px;border-radius:6px;color:#856404;margin-top:12px}
+    @media (max-width:600px){
+      .navbar .container{flex-direction:column;align-items:flex-start}
+      nav{margin-top:12px;margin-left:-1.5rem}
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" role="banner">
+    <div class="container">
+      <a class="nav-brand" href="index.html">Front Door.exe Shop</a>
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="product-page" aria-labelledby="product-title">
+      <div class="product-image" aria-hidden="false">
+        <img src="nonvbv.png" alt="VBV / Non-VBV Educator">
+      </div>
+
+      <div class="product-details">
+        <a href="index.html" class="back-link">← Back to Services</a>
+        <h1 id="product-title">VBV / Non‑VBV Checker Script</h1>
+        <p class="product-description">
+          Educational toolkit that explains Verified by Visa / 3‑D Secure concepts and provides a safe, client‑side format & checksum validator.
+        </p>
+
+        <div class="price-box" id="pricing">
+          <span class="price">$15</span>
+          <span class="price-cycle">— one-time</span>
+        </div>
+
+        <a href="payments.html" aria-label="Purchase VBV Educator">
+          <button class="buy-button">Buy for $15 — Educational Use</button>
+        </a>
+
+       
+
+        <div class="terms" id="terms">
+          <h3>Usage & Legal Notice</h3>
+          <ul>
+            <li><strong>Educational Use Only:</strong> This product is intended for training, developer testing, and academic learning.</li>
+            <li><strong>No Live Verification:</strong> The kit does not contact payment networks, gateways, or attempt live VBV checks.</li>
+            <li><strong>User Responsibility:</strong> Buyers must comply with all applicable laws and obtain explicit permission before performing any tests on third‑party systems.</li>
+            <li><strong>Refunds:</strong> 7‑day refund if unused and within the terms of sale.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features-section" aria-labelledby="features-heading" style="padding:40px 0;text-align:center">
+      <h2 id="features-heading">💳 Key Features — VBV / Non‑VBV Educator</h2>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <h3>📚 Educational Content</h3>
+          <p>Clear explanation of 3‑D Secure (VBV), how it works, and why network authorization is required for real checks.</p>
+        </div>
+        <div class="feature-item">
+          <h3>🔎 Safe Validation</h3>
+          <p>Client‑side checks: digit validation, common length checks, and Luhn checksum (no generation, no network calls).</p>
+        </div>
+        <div class="feature-item">
+          <h3>🛡️ Responsible Testing Guidance</h3>
+          <p>Advice for secure, authorized simulations and how to approach VBV testing legally with payment providers.</p>
+        </div>
+        <div class="feature-item">
+          <h3>🧩 Developer Resources</h3>
+          <p>Sample non‑malicious snippets and documentation to help integrate validation into dev/test environments safely.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="padding:40px 0;text-align:center">
+      <div class="contact-card">
+        <h3>Contact & Support</h3>
+        <p style="color:#6c757d;font-size:0.95rem;margin:0 0 8px;">
+          For authorized training, enterprise simulations, or integration assistance, contact us.
+        </p>
+
+        <div class="contact-links" style="margin-top:12px;">
+          <a href="mailto:backdoorexe01@gmail.com" title="Email">✉️ backdoorexe01@gmail.com</a>
+          <a href="https://t.me/frontdoorexe" target="_blank" rel="noopener" title="Telegram">💬 @@frontdoorexe</a>
+        </div>
+
+        <p style="margin-top:12px;color:#6c757d;font-size:0.92rem;">
+          Use these channels for legitimate inquiries and authorized engagements only.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 ProxyProtect. All Rights Reserved.</p>
+    <p style="margin-top:6px;font-size:0.9rem;color:#6c757d;">
+      Contact: <a href="mailto:backdoorexe01@gmail.com" style="color:var(--primary-color);text-decoration:none">backdoorexe01@gmail.com</a> • Telegram: <a href="https://t.me/frontdoorexe" target="_blank" rel="noopener" style="color:var(--primary-color);text-decoration:none">@@frontdoorexe</a>
+    </p>
+  </footer>
+
+  <script>
+    // Client-side format checks + Luhn validator for education only.
+    // This script does NOT perform network checks or attempt any real VBV verification.
+    function luhnCheck(numStr){
+      const digits = numStr.replace(/\\D/g,'');
+      if(!digits) return {ok:false, reason:'no-digits'};
+      let sum = 0;
+      let alt = false;
+      for(let i = digits.length - 1; i >= 0; i--){
+        let n = parseInt(digits.charAt(i), 10);
+        if(alt){
+          n *= 2;
+          if(n > 9) n -= 9;
+        }
+        sum += n;
+        alt = !alt;
+      }
+      return {ok: sum % 10 === 0, sum, length: digits.length};
+    }
+
+    function basicFormatCheck(numStr){
+      const digits = numStr.replace(/\\D/g,'');
+      if(!digits) return {ok:false, reason:'empty'};
+      if(digits.length < 12 || digits.length > 19) return {ok:false, reason:'length'};
+      if(!/^[0-9]+$/.test(digits)) return {ok:false, reason:'non-digit'};
+      return {ok:true, digits};
+    }
+
+    document.getElementById('validateBtn').addEventListener('click', function(){
+      const input = document.getElementById('cardnum').value.trim();
+      const out = document.getElementById('result');
+      // Clear
+      out.style.color = '';
+      out.textContent = '';
+
+      const fmt = basicFormatCheck(input);
+      if(!fmt.ok){
+        if(fmt.reason === 'empty') { out.style.color='#d9534f'; out.textContent = 'Enter a numeric string to validate.'; return; }
+        if(fmt.reason === 'length') { out.style.color='#d9534f'; out.textContent = 'Invalid length: card numbers are typically between 12 and 19 digits.'; return; }
+        if(fmt.reason === 'non-digit') { out.style.color='#d9534f'; out.textContent = 'Input contains invalid characters — only digits are allowed.'; return; }
+      }
+
+      const l = luhnCheck(input);
+      if(l.ok){
+        out.style.color = '#28a745';
+        out.textContent = '✅ Format OK and passes Luhn checksum. (Educational only — cannot determine VBV status.)';
+      } else {
+        out.style.color = '#d9534f';
+        out.textContent = '❌ Fails Luhn checksum — likely not a valid card number format.';
+      }
+    });
+
+    // Allow Enter to trigger validation
+    document.getElementById('cardnum').addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ document.getElementById('validateBtn').click(); }
+    });
+  </script>
+</body>
+</html>
